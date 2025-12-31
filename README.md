@@ -1,0 +1,83 @@
+# asdf-to-mise-helper
+
+A helper function that translates asdf commands to mise equivalents, making it easier to migrate from asdf to mise.
+
+## Features
+
+- **POSIX-compliant**: Works with sh, bash, zsh, dash, and other POSIX shells
+- **Drop-in replacement**: Intercept asdf commands and translate to mise
+- **Gradual migration**: Use both asdf and mise during transition period
+
+## Installation
+
+### Option 1: Source directly in your shell config
+
+Add to your `.zshrc`, `.bashrc`, or `.profile`:
+
+```bash
+source ~/workspace/plinde/asdf-to-mise-helper/asdf-to-mise.sh
+```
+
+### Option 2: Source in any script or shell config
+
+```bash
+source /path/to/asdf-to-mise-helper/asdf-to-mise.sh
+```
+
+## Usage
+
+Once sourced, the `asdf()` function will intercept asdf commands and translate them to mise equivalents:
+
+| asdf command | mise translation |
+|--------------|------------------|
+| `asdf list` | `mise ls` |
+| `asdf list <tool>` | `mise ls <tool>` |
+| `asdf install <tool> <version>` | `mise install <tool>@<version>` |
+| `asdf set <tool> <version>` | `mise use <tool>@<version>` |
+| `asdf set -u <tool> <version>` | `mise use -g <tool>@<version>` |
+| Any other command | Falls through to real `asdf` |
+
+### Examples
+
+```bash
+# List all tools
+asdf list
+
+# List a specific tool
+asdf list nodejs
+
+# Install a specific version
+asdf install nodejs 20.10.0
+
+# Set local version
+asdf set nodejs 20.10.0
+
+# Set global version (with -u flag)
+asdf set -u nodejs 20.10.0
+
+# Unhandled commands pass through to asdf
+asdf plugin list
+asdf current
+```
+
+## How It Works
+
+This helper defines an `asdf()` function that:
+1. Parses the first argument (the asdf command)
+2. Translates supported commands to mise equivalents
+3. Falls through to the real `command asdf` for unsupported commands
+
+This allows you to gradually migrate scripts and muscle memory from asdf to mise without changing every command at once.
+
+## Limitations
+
+- Only covers a subset of common asdf commands
+- Some asdf commands have no direct mise equivalent (these fall through to asdf)
+- Version syntax differs slightly (mise uses `@` separator)
+
+## Why?
+
+[Mise](https://mise.jdx.dev/) is a modern, fast alternative to asdf. This helper smooths the migration path by:
+- Allowing existing scripts to work without modification
+- Reducing muscle memory friction during the transition
+- Supporting both asdf and mise during the migration period
