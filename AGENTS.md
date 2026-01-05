@@ -7,9 +7,12 @@ A minimal POSIX-compliant shell helper that translates asdf commands to mise equ
 **Repository structure:**
 ```
 asdf-to-mise-helper/
+├── .gitignore          # Git ignore patterns
 ├── AGENTS.md           # This file - agent instructions
-├── README.md           # User documentation
-└── asdf-to-mise.sh     # The translation layer script
+├── asdf-to-mise.sh     # The translation layer script
+├── LICENSE             # MIT license
+├── Makefile            # Install/uninstall targets
+└── README.md           # User documentation
 ```
 
 **Key characteristics:**

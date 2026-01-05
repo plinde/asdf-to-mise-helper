@@ -4,7 +4,7 @@
 # Source this file in your .zshrc or other shell configs
 #
 # Usage:
-#   source asdf-to-mise.zsh
+#   source asdf-to-mise.sh
 #
 # This defines an `asdf()` function that intercepts asdf commands and
 # translates them to mise equivalents for smoother migration.

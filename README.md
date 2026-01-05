@@ -13,10 +13,12 @@ A helper function that translates asdf commands to mise equivalents, making it e
 Clone the repo and source in your `.zshrc`, `.bashrc`, or `.profile`:
 
 ```bash
-mkdir -p ~/workspace/github.com/plinde
-git clone https://github.com/plinde/asdf-to-mise-helper.git ~/workspace/github.com/plinde/asdf-to-mise-helper
-echo 'source ~/workspace/github.com/plinde/asdf-to-mise-helper/asdf-to-mise.sh' >> ~/.zshrc
+CLONE_PATH="${CLONE_PATH:-$HOME/asdf-to-mise-helper}"
+git clone https://github.com/plinde/asdf-to-mise-helper.git "$CLONE_PATH"
+echo "source $CLONE_PATH/asdf-to-mise.sh" >> ~/.zshrc
 ```
+
+Choose any location you prefer by setting `CLONE_PATH` before running, or use the default `~/asdf-to-mise-helper`.
 
 ## Usage
 
