@@ -10,18 +10,11 @@ A helper function that translates asdf commands to mise equivalents, making it e
 
 ## Installation
 
-### Option 1: Source directly in your shell config
-
-Add to your `.zshrc`, `.bashrc`, or `.profile`:
+Clone the repo and add to your `.zshrc`, `.bashrc`, or `.profile`:
 
 ```bash
-source /path/to/asdf-to-mise-helper/asdf-to-mise.sh
-```
-
-### Option 2: Source in any script or shell config
-
-```bash
-source /path/to/asdf-to-mise-helper/asdf-to-mise.sh
+git clone https://github.com/plinde/asdf-to-mise-helper.git ~/.local/share/asdf-to-mise-helper
+echo 'source ~/.local/share/asdf-to-mise-helper/asdf-to-mise.sh' >> ~/.zshrc
 ```
 
 ## Usage
