@@ -15,7 +15,7 @@ A helper function that translates asdf commands to mise equivalents, making it e
 Add to your `.zshrc`, `.bashrc`, or `.profile`:
 
 ```bash
-source ~/workspace/plinde/asdf-to-mise-helper/asdf-to-mise.sh
+source /path/to/asdf-to-mise-helper/asdf-to-mise.sh
 ```
 
 ### Option 2: Source in any script or shell config
