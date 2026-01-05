@@ -15,23 +15,31 @@ A helper function that translates asdf commands to mise equivalents, making it e
 
 ## Installation
 
-Clone the repo and source in your `.zshrc`, `.bashrc`, or `.profile`:
-
 ```bash
-CLONE_PATH="${CLONE_PATH:-$HOME/asdf-to-mise-helper}"
-git clone https://github.com/plinde/asdf-to-mise-helper.git "$CLONE_PATH"
-echo "source $CLONE_PATH/asdf-to-mise.sh" >> ~/.zshrc
+git clone https://github.com/plinde/asdf-to-mise-helper.git
+cd asdf-to-mise-helper
+make install
 ```
 
-Choose any location you prefer by setting `CLONE_PATH` before running, or use the default `~/asdf-to-mise-helper`.
+Then add to your shell config (`.zshrc`, `.bashrc`, or `.profile`):
+
+```bash
+source ~/bin/asdf-to-mise.sh
+```
+
+### Check Status
+
+```bash
+make check
+```
 
 ## Uninstall
 
-Remove the `source` line from your shell config and delete the cloned repo:
-
 ```bash
-rm -rf ~/asdf-to-mise-helper  # or your custom CLONE_PATH
+make uninstall
 ```
+
+Then remove the `source` line from your shell config.
 
 ## Usage
 
