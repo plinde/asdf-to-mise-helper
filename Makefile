@@ -56,10 +56,12 @@ check: ## Check installation status
 
 ##@ Development
 
-lint: ## Run shellcheck on the script
-	shellcheck $(SCRIPT_NAME)
+lint: ## Run shellcheck on scripts
+	shellcheck $(SCRIPT_NAME) test.sh
+
+test: ## Run functional tests
+	./test.sh
 
 # Stubs to satisfy checkmake minphony rule
 all: help
 clean: uninstall
-test: lint

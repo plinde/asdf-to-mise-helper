@@ -11,19 +11,23 @@ asdf-to-mise-helper/
 ├── AGENTS.md           # This file - agent instructions
 ├── asdf-to-mise.sh     # The translation layer script
 ├── LICENSE             # MIT license
-├── Makefile            # Install/uninstall targets
-└── README.md           # User documentation
+├── Makefile            # Install/uninstall/test targets
+├── README.md           # User documentation
+└── test.sh             # Functional tests
 ```
 
 **Key characteristics:**
 - Single-file shell script (POSIX sh compatible)
-- No build system, tests, or linting configured
 - Function-based command interception pattern
 - Simple case statement for command routing
 
 ## Build/Lint/Test Commands
 
-**No automated build, lint, or test commands exist.**
+```bash
+make test    # Run functional tests
+make lint    # Run shellcheck on all scripts
+make help    # Show all available targets
+```
 
 ### Manual Testing
 
