@@ -8,6 +8,11 @@ A helper function that translates asdf commands to mise equivalents, making it e
 - **Drop-in replacement**: Intercept asdf commands and translate to mise
 - **Gradual migration**: Use both asdf and mise during transition period
 
+## Prerequisites
+
+- [mise](https://mise.jdx.dev/) installed and in your PATH
+- Optionally, asdf installed (for fall-through commands)
+
 ## Installation
 
 Clone the repo and source in your `.zshrc`, `.bashrc`, or `.profile`:
@@ -19,6 +24,14 @@ echo "source $CLONE_PATH/asdf-to-mise.sh" >> ~/.zshrc
 ```
 
 Choose any location you prefer by setting `CLONE_PATH` before running, or use the default `~/asdf-to-mise-helper`.
+
+## Uninstall
+
+Remove the `source` line from your shell config and delete the cloned repo:
+
+```bash
+rm -rf ~/asdf-to-mise-helper  # or your custom CLONE_PATH
+```
 
 ## Usage
 
@@ -72,6 +85,14 @@ This helper defines an `asdf()` function that:
 3. Falls through to the real `command asdf` for unsupported commands
 
 This allows you to gradually migrate scripts and muscle memory from asdf to mise without changing every command at once.
+
+## Quiet Mode
+
+By default, the helper prints the mise equivalent command for learning purposes. To suppress this output (useful in scripts), set:
+
+```bash
+export ASDF_TO_MISE_QUIET=1
+```
 
 ## Limitations
 

@@ -6,7 +6,7 @@ INSTALL_DIR := $(HOME)/bin
 INSTALL_PATH := $(INSTALL_DIR)/$(SCRIPT_NAME)
 SOURCE_PATH := $(CURDIR)/$(SCRIPT_NAME)
 
-.PHONY: help install uninstall check all clean test
+.PHONY: help install uninstall check all clean test lint
 
 .DEFAULT_GOAL := help
 
@@ -54,7 +54,12 @@ check: ## Check installation status
 		echo "Status: Not installed"; \
 	fi
 
+##@ Development
+
+lint: ## Run shellcheck on the script
+	shellcheck $(SCRIPT_NAME)
+
 # Stubs to satisfy checkmake minphony rule
 all: help
 clean: uninstall
-test: check
+test: lint
