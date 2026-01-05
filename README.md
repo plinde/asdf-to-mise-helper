@@ -35,6 +35,8 @@ Once sourced, the `asdf()` function will intercept asdf commands and translate t
 | `asdf install <tool> <version>` | `mise install <tool>@<version>` |
 | `asdf set <tool> <version>` | `mise use <tool>@<version>` |
 | `asdf set -u <tool> <version>` | `mise use -g <tool>@<version>` |
+| `asdf set --home <tool> <version>` | `mise use -g <tool>@<version>` |
+| `asdf global <tool> <version>` | `mise use -g <tool>@<version>` |
 | Any other command | Falls through to real `asdf` |
 
 ### Examples
@@ -54,6 +56,12 @@ asdf set nodejs 20.10.0
 
 # Set global version (with -u flag)
 asdf set -u nodejs 20.10.0
+
+# Set global version (with --home flag)
+asdf set --home nodejs 20.10.0
+
+# Set global version (legacy global command)
+asdf global nodejs 20.10.0
 
 # Unhandled commands pass through to asdf
 asdf plugin list
